@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Panel de estudio</title>
+<link rel="stylesheet" href="sergio.css">
+</head>
+<body>
+<div class="wrap">
+  <h2 class="sr-only">Panel personal de estudio con retos diarios, racha, horario semanal y progreso por materia</h2>
+  <header>
+    <h1>Panel de estudio</h1>
+    <p>Matemáticas y ciencia de datos · segundo semestre</p>
+    <nav>
+      <button data-tab="retos" class="active">Retos</button>
+      <button data-tab="horario">Horario</button>
+      <button data-tab="progreso">Progreso</button>
+      <button data-tab="asistente">S.E.R.G.I.O</button>
+    </nav>
+  </header>
+
+  <section id="tab-retos">
+    <div class="card streak-row">
+      <div class="flame">🔥</div>
+      <div>
+        <div class="streak-num" id="streak-num">0</div>
+        <div class="streak-label">días de racha</div>
+      </div>
+      <div class="heat" id="heat7"></div>
+    </div>
+
+    <div class="card">
+      <div id="cat-scroll" class="cat-scroll"></div>
+
+      <div class="reto-list" id="reto-list"></div>
+
+      <div class="add-row">
+        <input id="new-reto" placeholder="Ej. resolver 5 ejercicios de límites" />
+        <button id="add-reto">+</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-horario" style="display:none">
+    <div class="card">
+      <div class="sched-wrap">
+        <table id="sched-table"></table>
+      </div>
+      <p style="font-size:11.5px;color:var(--ink-dim);margin:10px 0 0;">Toca una celda para asignar una materia al bloque.</p>
+    </div>
+  </section>
+
+  <section id="tab-progreso" style="display:none">
+    <div class="card">
+      <div style="font-size:12px;color:var(--ink-dim);margin-bottom:4px;">Retos completados por categoría</div>
+      <div id="prog-list"></div>
+    </div>
+    <div class="card">
+      <div style="font-size:12px;color:var(--ink-dim);">Últimos 28 días</div>
+      <div class="month" id="month-grid"></div>
+    </div>
+  </section>
+
+  <section id="tab-asistente" style="display:none">
+    <div class="card">
+      <div style="font-weight:600;font-size:14px;">S.E.R.G.I.O</div>
+      <div style="font-size:11px;color:var(--ink-dim);margin-top:2px;">Sistema de Estudio y Retos con Gestión Inteligente y Organización</div>
+      <div style="font-size:12px;color:var(--ink-dim);margin-top:10px;">Te propone ejercicios, revisa tu racha, arma planes de repaso, o te ayuda con lo que necesites del semestre en general.</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:10px;">
+        <div class="cat-chip" id="voice-toggle" style="background:var(--panel-2);">🔊 Voz: desactivada</div>
+        <div class="cat-chip" id="clear-chat" style="background:var(--panel-2);">🗑 Borrar conversación</div>
+      </div>
+      <div id="key-row" style="margin-top:10px;display:flex;gap:8px;">
+        <input id="api-key-input" type="password" placeholder="Pega tu Gemini API key (AIza...)" style="flex:1;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);font-family:inherit;font-size:12.5px;" />
+        <button id="save-key" style="background:var(--amber);color:var(--amber-ink);border:none;border-radius:10px;padding:0 14px;font-size:12.5px;font-weight:600;cursor:pointer;">Guardar</button>
+      </div>
+      <div id="key-status" style="font-size:11px;color:var(--ink-dim);margin-top:6px;">Se guarda solo en este navegador (localStorage), nunca se envía a nadie más que a Google. Sácala gratis en aistudio.google.com, sin tarjeta.</div>
+      <div class="cat-scroll" style="margin-top:0;">
+        <div class="cat-chip" data-suggest="ejercicios" style="background:var(--panel-2)">Proponme 3 ejercicios de <span id="chip-cat-name"></span></div>
+        <div class="cat-chip" data-suggest="racha" style="background:var(--panel-2)">Revisa mi racha y progreso</div>
+        <div class="cat-chip" data-suggest="plan" style="background:var(--panel-2)">Arma un plan de repaso de la semana</div>
+      </div>
+      <div id="chat-log" style="display:flex;flex-direction:column;gap:10px;margin-top:16px;max-height:360px;overflow-y:auto;"></div>
+      <div class="add-row" style="margin-top:14px;">
+        <input id="chat-input" placeholder="Escríbele a S.E.R.G.I.O..." />
+        <button id="chat-send">↑</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src = "sergio.js"></script>
+
+</body>
+</html>
